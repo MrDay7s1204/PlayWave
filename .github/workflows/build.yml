@@ -1,0 +1,48 @@
+name: Build Windows Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to upload assets to'
+        required: true
+        default: 'v2.0.1-beta'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build NSIS installer
+        run: npx electron-builder --win nsis --x64
+
+      - name: Create portable ZIP
+        shell: pwsh
+        run: |
+          if (Test-Path "dist/win-unpacked") {
+            Compress-Archive -Path "dist/win-unpacked/*" -DestinationPath "dist/PlayWave-2.0.1-Beta-Windows-Universal.zip" -Force
+          }
+
+      - name: Upload to Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "${{ github.event.inputs.tag }}"
+          gh release upload $tag "dist/PlayWave-Setup.exe" --clobber
+          if (Test-Path "dist/PlayWave-2.0.1-Beta-Windows-Universal.zip") {
+            gh release upload $tag "dist/PlayWave-2.0.1-Beta-Windows-Universal.zip" --clobber
+          }
