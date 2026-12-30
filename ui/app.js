@@ -8,6 +8,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const icon = n => { const i = el('i', 'ex-icon', n); i.setAttribute('aria-hidden', 'true'); return i; };
 const body = document.body;
 const audio = new Audio();
+audio.crossOrigin = 'anonymous';
 
 let animSpeed = load('anim', 1);
 const tune = () => document.getAnimations().forEach(a => { a.playbackRate = animSpeed; });
@@ -95,7 +96,7 @@ const saveYtFavs = () => save('ytFavs', [...ytFavs.values()]);
 const isFav = t => t ? (isYt(t) ? ytFavs.has(t.id) : favs.has(t.id)) : false;
 const shuffle = () => $('shuffle').getAttribute('aria-pressed') === 'true';
 const isYt = t => !!(t && t.source === 'youtube');
-const coverUrl = t => !t ? '' : isYt(t) ? (t.thumb || '') : (t.cover ? 'cover/' + t.cover : '');
+const coverUrl = t => !t ? '' : isYt(t) ? (t.thumb || '') : (t.cover ? `${api.mediaBase}/cover/${t.cover}` : '');
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
 function setLibrary(data) {
@@ -376,7 +377,7 @@ async function show(t) {
 function play(t) {
   if (current && current.id !== t.id) played.push(isYt(current) ? 'yt:' + current.id : current.id);
   current = t;
-  audio.src = isYt(t) ? 'yt/' + encodeURIComponent(t.id) : 'media/' + t.id;
+  audio.src = isYt(t) ? `${api.mediaBase}/yt/${encodeURIComponent(t.id)}` : `${api.mediaBase}/media/${t.id}`;
   if (isYt(t)) Expressive.toast('Streaming from YouTube…', 'play_circle');
   show(t); mark(); start();
 }
@@ -403,7 +404,7 @@ function step(dir, auto) {
     if (audio.currentTime > 3) { audio.currentTime = 0; return; }
     while (played.length) {
       const t = resolveQueued(played.pop());
-      if (t) { current = t; audio.src = isYt(t) ? 'yt/' + encodeURIComponent(t.id) : 'media/' + t.id; show(t); mark(); return start(); }
+      if (t) { current = t; audio.src = isYt(t) ? `${api.mediaBase}/yt/${encodeURIComponent(t.id)}` : `${api.mediaBase}/media/${t.id}`; show(t); mark(); return start(); }
     }
   }
   const q = queue.length ? queue : tracks.map(t => t.id);
@@ -433,7 +434,7 @@ function syncMini(force = false) {
   let cover = '';
   if (current) {
     if (isYt(current)) cover = current.thumb || '';
-    else if (current.cover) cover = 'app://playwave/cover/' + current.cover;
+    else if (current.cover) cover = `${api.mediaBase}/cover/${current.cover}`;
   }
   api.call('mini-sync', {
     title: current ? current.title : 'Nothing playing',
@@ -1082,6 +1083,7 @@ function frame(now) {
 }
 
 (async () => {
+  await api.ready;
   slide($('volume'), load('volume', 100));
   applyShowVol(showVol);
   slide($('preamp'), pre);
