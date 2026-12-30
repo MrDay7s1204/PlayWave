@@ -1,0 +1,36 @@
+[package]
+name = "playwave"
+version = "2.0.4"
+description = "PlayWave 2.0.4 — Lightweight Material 3 music player built with Rust and Tauri"
+authors = ["MrDay7s1204"]
+license = "MIT"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+lofty = "0.22"
+walkdir = "2"
+sha1 = "0.10"
+hex = "0.4"
+dirs = "6"
+rfd = "0.15"
+tiny_http = "0.12"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "json"] }
+open = "5"
+notify = "8"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
