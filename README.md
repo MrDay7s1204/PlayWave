@@ -1,6 +1,6 @@
 # PlayWave
 
-A lightweight Windows music player — essentially a fast, modern web application running inside a minimal Windows desktop wrapper (Electron). It pairs a Material 3 Expressive interface with a visual 10-band equaliser, a draggable floating mini player, system tray and taskbar controls, and YouTube streaming/offline downloads via `yt-dlp`.
+A fast, lightweight Material 3 Expressive music player for Windows built with **Rust** and **Tauri v2** (WebView2). It ships as a single **~14 MB** native executable with a visual 10-band equaliser, a draggable floating mini player, system tray controls, and YouTube streaming/offline downloads via `yt-dlp`.
 
 Created and maintained by **[MrDay7s1204](https://github.com/MrDay7s1204)**.
 
@@ -8,21 +8,17 @@ Created and maintained by **[MrDay7s1204](https://github.com/MrDay7s1204)**.
 
 ## Architecture
 
-PlayWave keeps its footprint simple and transparent:
+- **Rust Backend (`src-tauri/src/main.rs`)**: Native library scanning & tag/cover extraction (`lofty`), live file watching (`notify`), local byte-range audio server (`tiny_http`), YouTube audio range proxy (`reqwest`), `yt-dlp` integration, system tray, floating mini player window, and Windows accent/startup integration.
+- **UI Layer (`ui/`)**: Crisp HTML, CSS, and JavaScript using the Expressive UI design system, Roboto Flex, and Material Symbols Rounded, rendered via Windows' built-in WebView2.
 
-- **UI layer (`ui/`)**: Standard HTML, CSS, and JavaScript using the Expressive UI design system, Roboto Flex, and Material Symbols Rounded.
-- **Desktop wrapper (`main.js`, `preload.js`)**: Lightweight Electron shell providing local file streaming with byte-range seeking, Windows taskbar/tray integration, the floating mini player window, and optional `yt-dlp` integration.
+## Features
 
-## Key Features
-
-- **Material 3 Expressive Design**: Matches your Windows theme and accent colour, with custom hue and smooth Rainbow Mode.
-- **Visual 10-Band Equaliser**: Interactive dot-matrix frequency map in a dedicated sidepanel with draggable points, presets, preamp gain, and optional fine sliders.
-- **Full-Window Settings**: Clean tabbed interface (`General`, `Appearance`, `YouTube`) with smooth transitions.
-- **Floating Mini Player**: Closing the main window keeps audio playing and opens a draggable Material 3 pill in the top-right corner with live cover art, progress bar, playback controls, restore button, and quit button.
-- **Taskbar & System Tray Controls**: Right-click the tray icon for **Play Quickly / Pause**, **Open Full App**, **Open Mini Player**, or **Close**, plus Windows taskbar jump list actions and thumbnail controls.
-- **YouTube via `yt-dlp`**: Search songs, paste video or playlist URLs, like YouTube tracks into Favourites, and save songs offline directly to your Windows Music folder with cover artwork.
-- **Right-Click Context Menu**: Quick actions for local tracks, YouTube tracks, and Now Playing.
-- **Windows-First Volume**: Volume slider is hidden by default so Windows controls volume (can be enabled in Settings → General).
+- **Tabbed Settings** — General, Appearance, and YouTube organized in a full-window view
+- **Visual 10-Band Equaliser** — Interactive dot-matrix frequency map in its own slide-out panel with presets and optional fine sliders
+- **Floating Mini Player** — Always-on-top, draggable pill with cover art, progress bar, and quick controls
+- **System Tray Controls** — Right-click to play/pause, open the full app, pop out the mini player, or close
+- **YouTube Support (`yt-dlp`)** — Search songs, open playlists by URL, like tracks into Favourites, and save songs offline with cover artwork
+- **Theme & Motion** — Matches your Windows theme and accent colour, with custom hue and smooth Rainbow Mode
 
 ---
 
@@ -32,42 +28,33 @@ PlayWave only asks for what it needs to play and manage your music. It collects 
 
 | Permission / Access | Purpose |
 | :--- | :--- |
-| **Local File System (Read)** | Scans and streams audio files from your Windows Music folder and any folders you manually add. Files you remove from the library are hidden only inside PlayWave — never deleted from disk. |
-| **Local File System (Write)** | Stores app settings, cached album artwork, downloaded `yt-dlp` binary (if you click Download), and saves offline YouTube tracks into your Music folder when requested. |
-| **Network Access (HTTPS)** | Used only when you search/stream/download from YouTube via `yt-dlp`, fetch track thumbnails, click the Download `yt-dlp` button, or open an external link. |
-| **Windows System Preferences** | Reads your Windows light/dark theme and accent colour to match the interface, and optionally registers a startup entry if you enable **Start with Windows**. |
-| **Taskbar & System Tray** | Displays playback thumbnail buttons, taskbar jump list shortcuts, and the system tray icon for quick control while minimised or in mini-player mode. |
-| **Audio Output (Web Audio API)** | Routes local and streamed audio through the built-in 10-band equaliser and optional fade-in/fade-out ramp. |
+| **Local File System (Read)** | Scans and streams audio files from your Windows Music folder and any folders you manually add. Removing a song hides it inside PlayWave only — files are never deleted. |
+| **Local File System (Write)** | Saves app settings, cached artwork, optional `yt-dlp` binary, and offline YouTube downloads into your Music folder when requested. |
+| **Network Access (HTTPS)** | Used only when searching/streaming/downloading from YouTube via `yt-dlp`, fetching thumbnails, downloading `yt-dlp`, or opening external links. |
+| **Windows System Preferences** | Reads your Windows accent colour for theming and optionally adds a startup registry entry if you enable **Start with Windows**. |
+| **System Tray** | Shows the tray icon for quick playback and window controls. |
+| **Audio Output (Web Audio API)** | Routes local and streamed audio through the built-in 10-band equaliser and optional fade ramp. |
 
-All local data stays inside your Windows user profile (`%APPDATA%\playwave`). External links open in your default browser and navigation inside the app window is blocked.
+Local data is stored inside `%APPDATA%\PlayWave`.
 
 ---
 
-## Running from Source
+## Build from Source
+
+Requires Rust (`stable-x86_64-pc-windows-msvc`) and Windows WebView2:
 
 ```bash
-npm install
-npm start
+cd src-tauri
+cargo build --release
 ```
 
-## Building a Windows Installer
-
-```bash
-npm run dist
-```
-
-Or using NSIS with the included script:
-
-```bash
-npx electron-builder --win dir --x64
-makensis build/installer.nsi
-```
+The standalone executable is written to `src-tauri/target/release/playwave.exe`.
 
 ---
 
 ## Releases
 
-Prebuilt Windows universal packages are published on the [Releases](https://github.com/MrDay7s1204/PlayWave/releases) page.
+Download the latest standalone `.exe` or portable `.zip` from the [Releases](https://github.com/MrDay7s1204/PlayWave/releases) page.
 
 ## License
 
