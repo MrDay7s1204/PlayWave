@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' https:">
+<title>PlayWave 2.0.1 Beta</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="expressive.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="ex-app">
+<header class="titlebar">
+  <img src="icon.png" alt="" width="20" height="20"><b>PlayWave</b><span class="ver-pill">2.0.1 Beta</span><span class="grow"></span>
+  <button type="button" class="ex-btn ex-tonal ex-xs top-pill" id="show-lib" hidden><i class="ex-icon" aria-hidden="true">library_music</i>Library</button>
+  <button type="button" class="ex-btn ex-tonal ex-xs top-pill" id="pop-mini" title="Floating mini player"><i class="ex-icon" aria-hidden="true">picture_in_picture_alt</i>Mini</button>
+  <button type="button" class="ex-btn ex-tonal ex-xs top-pill" id="open-settings"><i class="ex-icon" aria-hidden="true">settings</i>Settings</button>
+</header>
+
+<main>
+  <section id="library" aria-label="Library">
+    <div class="libhead">
+      <h1>Library</h1>
+      <div class="ex-field search-field">
+        <input id="search" placeholder=" " autocomplete="off">
+        <label for="search" id="search-label">Search</label>
+        <button type="button" id="search-clear" aria-label="Clear search" hidden><i class="ex-icon" aria-hidden="true">close</i></button>
+      </div>
+      <button type="button" class="ex-btn ex-tertiary ex-md" id="add"><i class="ex-icon" aria-hidden="true">library_add</i><span>Add music</span></button>
+      <button type="button" class="ex-btn ex-tonal ex-md" id="yt-search-btn" hidden><i class="ex-icon" aria-hidden="true">search</i><span>Search</span></button>
+      <button type="button" class="ex-btn ex-tonal ex-iconbtn" id="close-lib" aria-label="Close library" title="Focus player"><i class="ex-icon" aria-hidden="true">chevron_right</i></button>
+    </div>
+    <div class="ex-segmented" data-ex-select id="tabs">
+      <button type="button" class="ex-btn" aria-pressed="true" data-v="songs">Songs</button>
+      <button type="button" class="ex-btn" aria-pressed="false" data-v="albums">Albums</button>
+      <button type="button" class="ex-btn" aria-pressed="false" data-v="artists">Artists</button>
+      <button type="button" class="ex-btn" aria-pressed="false" data-v="favs">Favourites</button>
+      <button type="button" class="ex-btn" aria-pressed="false" data-v="youtube">YouTube</button>
+    </div>
+    <div class="subhead" id="subhead" hidden>
+      <button type="button" class="ex-btn ex-tonal ex-iconbtn" id="back" aria-label="Back"><i class="ex-icon" aria-hidden="true">arrow_back</i></button>
+      <h2 id="group-name"></h2>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="player" aria-label="Now playing">
+    <div class="phead">
+      <button type="button" class="ex-btn ex-tonal ex-iconbtn" id="collapse" aria-label="Collapse player" title="Collapse to pill"><i class="ex-icon" aria-hidden="true">keyboard_arrow_down</i></button>
+      <span>Now playing</span>
+      <button type="button" class="ex-btn ex-tonal ex-iconbtn" id="open-eq" aria-label="Equaliser" title="Equaliser"><i class="ex-icon" aria-hidden="true">equalizer</i></button>
+    </div>
+    <div class="stage"><div class="art" id="art"><i class="ex-icon" aria-hidden="true">music_note</i></div></div>
+    <p class="title" id="title">Nothing playing</p>
+    <p class="artist" id="artist">&nbsp;</p>
+    <div class="seek">
+      <svg aria-hidden="true"><path id="rest" stroke="var(--ex-secondary)"/><path id="wave" stroke="var(--ex-primary)"/><path id="knob" stroke="var(--ex-primary)"/></svg>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+    </div>
+    <div class="times"><span id="cur">0:00</span><span id="total">0:00</span></div>
+    <div class="ex-group transport">
+      <button type="button" class="ex-btn ex-tonal" data-cmd="prev" aria-label="Previous"><i class="ex-icon" aria-hidden="true">skip_previous</i></button>
+      <button type="button" class="ex-btn" data-cmd="toggle" id="play" aria-label="Play"><i class="ex-icon" aria-hidden="true">play_arrow</i></button>
+      <button type="button" class="ex-btn ex-tonal" data-cmd="next" aria-label="Next"><i class="ex-icon" aria-hidden="true">skip_next</i></button>
+    </div>
+    <div class="extras">
+      <button type="button" class="ex-btn ex-iconbtn ex-tonal" id="shuffle" data-ex-toggle aria-pressed="false" aria-label="Shuffle"><i class="ex-icon" aria-hidden="true">shuffle</i></button>
+      <button type="button" class="ex-btn ex-iconbtn ex-tonal" id="repeat" aria-pressed="false" aria-label="Repeat: off"><i class="ex-icon" aria-hidden="true">repeat</i></button>
+      <button type="button" class="ex-btn ex-iconbtn ex-tonal" id="love" aria-pressed="false" aria-label="Favourite"><i class="ex-icon" aria-hidden="true">favorite</i></button>
+      <button type="button" class="ex-btn ex-iconbtn ex-tonal" id="mute" aria-label="Mute" title="Mute"><i class="ex-icon" aria-hidden="true">volume_up</i></button>
+      <button type="button" class="ex-btn ex-iconbtn ex-tonal" id="dl-current" aria-label="Save to offline library" title="Save to offline library" hidden><i class="ex-icon" aria-hidden="true">download</i></button>
+    </div>
+    <div class="vol-wrap" id="vol-wrap">
+      <input type="range" class="ex-slider" id="volume" value="100" aria-label="Volume">
+    </div>
+  </section>
+
+  <div id="mini">
+    <div class="mini-progress"><i id="mini-bar"></i></div>
+    <button type="button" id="expand" aria-label="Open player">
+      <span class="thumb" id="mini-art"><i class="ex-icon" aria-hidden="true">music_note</i></span>
+      <span class="meta"><b id="mini-title">Nothing playing</b><span id="mini-artist">Pick a song to start</span></span>
+      <i class="ex-icon" aria-hidden="true">keyboard_arrow_up</i>
+    </button>
+    <div class="ex-group">
+      <button type="button" class="ex-btn ex-tonal ex-iconbtn" data-cmd="prev" aria-label="Previous"><i class="ex-icon" aria-hidden="true">skip_previous</i></button>
+      <button type="button" class="ex-btn ex-iconbtn ex-wide" data-cmd="toggle" id="mini-play" aria-label="Play"><i class="ex-icon" aria-hidden="true">play_arrow</i></button>
+      <button type="button" class="ex-btn ex-tonal ex-iconbtn" data-cmd="next" aria-label="Next"><i class="ex-icon" aria-hidden="true">skip_next</i></button>
+    </div>
+  </div>
+</main>
+
+<section id="settings" aria-label="Settings" inert>
+  <div class="sscreen">
+    <div class="shead">
+      <div class="shead-left">
+        <button type="button" class="ex-btn ex-tonal ex-iconbtn" id="close-settings" aria-label="Back to player"><i class="ex-icon" aria-hidden="true">arrow_back</i></button>
+        <div>
+          <h1>Settings</h1>
+          <p class="shead-sub">Configure playback, library, look, and YouTube</p>
+        </div>
+      </div>
+      <div class="ex-segmented" data-ex-select id="settings-tabs" role="tablist" aria-label="Settings sections">
+        <button type="button" class="ex-btn" role="tab" aria-pressed="true" aria-selected="true" data-v="general"><i class="ex-icon" aria-hidden="true">tune</i>General</button>
+        <button type="button" class="ex-btn" role="tab" aria-pressed="false" aria-selected="false" data-v="appearance"><i class="ex-icon" aria-hidden="true">palette</i>Appearance</button>
+        <button type="button" class="ex-btn" role="tab" aria-pressed="false" aria-selected="false" data-v="youtube"><i class="ex-icon" aria-hidden="true">play_circle</i>YouTube</button>
+      </div>
+    </div>
+
+    <div class="sbody">
+      <div class="stab-panel" id="tab-general" role="tabpanel">
+        <div class="sgrid">
+          <div class="scol">
+            <h2>Playback</h2>
+            <div class="card">
+              <label class="line"><span>Fade on play and pause<small>Smooth volume ramp when starting or pausing</small></span><span class="ex-switch"><input type="checkbox" role="switch" id="fade" checked><span></span></span></label>
+              <label class="line"><span>Show volume slider<small>Off by default so Windows controls volume</small></span><span class="ex-switch"><input type="checkbox" role="switch" id="show-vol"><span></span></span></label>
+              <div class="divider"></div>
+              <h3>Playback speed</h3>
+              <div class="ex-segmented" data-ex-select id="rate">
+                <button type="button" class="ex-btn" data-v="0.75" aria-pressed="false">0.75x</button>
+                <button type="button" class="ex-btn" data-v="1" aria-pressed="true">1x</button>
+                <button type="button" class="ex-btn" data-v="1.25" aria-pressed="false">1.25x</button>
+                <button type="button" class="ex-btn" data-v="1.5" aria-pressed="false">1.5x</button>
+              </div>
+              <div class="divider"></div>
+              <div class="note-row">
+                <i class="ex-icon" aria-hidden="true">equalizer</i>
+                <span>Custom Equaliser is opened directly from the player bar using the <b>EQ</b> button.</span>
+              </div>
+            </div>
+
+            <h2>Windows</h2>
+            <div class="card">
+              <label class="line"><span>Keep mini player on close<small>Pop a floating Material pill when closing</small></span><span class="ex-switch"><input type="checkbox" role="switch" id="float-on-close" checked><span></span></span></label>
+              <label class="line"><span>Start with Windows<small>Launch PlayWave automatically when you sign in</small></span><span class="ex-switch"><input type="checkbox" role="switch" id="startup"><span></span></span></label>
+              <label class="line"><span>Start minimised<small>Keep window tucked in the taskbar on startup</small></span><span class="ex-switch"><input type="checkbox" role="switch" id="minimised"><span></span></span></label>
+            </div>
+          </div>
+
+          <div class="scol">
+            <h2>Library</h2>
+            <div class="card">
+              <label class="line"><span>Windows Music folder<small id="music-path"></small></span><span class="ex-switch"><input type="checkbox" role="switch" id="use-music" checked><span></span></span></label>
+              <div id="folders"></div>
+              <div class="ex-row">
+                <button type="button" class="ex-btn ex-tonal" id="add-folder"><i class="ex-icon" aria-hidden="true">create_new_folder</i>Add folder</button>
+                <button type="button" class="ex-btn ex-outlined" id="rescan"><i class="ex-icon" aria-hidden="true">refresh</i>Scan again</button>
+                <button type="button" class="ex-btn ex-outlined" id="restore" hidden></button>
+              </div>
+            </div>
+
+            <h2>About</h2>
+            <div class="card about-card">
+              <div class="about-top">
+                <img src="icon.png" alt="" width="56" height="56">
+                <div class="about-meta">
+                  <div class="about-title"><b>PlayWave</b><span class="ver-badge">2.0.1 Beta</span></div>
+                  <span>Made By Vlad</span>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <button type="button" class="ex-btn ex-tonal gh-link" id="open-github">
+                <i class="ex-icon" aria-hidden="true">open_in_new</i>GitHub · MrDay7s1204
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stab-panel" id="tab-appearance" role="tabpanel" hidden>
+        <div class="sgrid">
+          <div class="scol">
+            <h2>Theme</h2>
+            <div class="card">
+              <h3>Brightness mode</h3>
+              <div class="ex-segmented" data-ex-select id="theme">
+                <button type="button" class="ex-btn" data-v="system" aria-pressed="true">Windows</button>
+                <button type="button" class="ex-btn" data-v="light" aria-pressed="false">Light</button>
+                <button type="button" class="ex-btn" data-v="dark" aria-pressed="false">Dark</button>
+              </div>
+              <div class="divider"></div>
+              <h3>Accent colour</h3>
+              <div class="ex-row">
+                <button type="button" class="ex-btn ex-tonal ex-xs" id="win-accent" aria-pressed="true">Windows colour</button>
+                <button type="button" class="ex-swatch" style="--c:295" data-ex-color="295" aria-label="Violet"></button>
+                <button type="button" class="ex-swatch" style="--c:250" data-ex-color="250" aria-label="Blue"></button>
+                <button type="button" class="ex-swatch" style="--c:155" data-ex-color="155" aria-label="Green"></button>
+                <button type="button" class="ex-swatch" style="--c:40" data-ex-color="40" aria-label="Orange"></button>
+                <button type="button" class="ex-swatch" style="--c:355" data-ex-color="355" aria-label="Pink"></button>
+                <button type="button" class="ex-swatch" data-ex-color="mono" aria-label="Monochrome"></button>
+              </div>
+              <h3>Custom hue</h3>
+              <input type="range" id="hue" min="0" max="360" value="295" aria-label="Custom colour">
+              <div class="divider"></div>
+              <label class="line"><span>Rainbow mode<small>Smoothly cycle through all colours</small></span><span class="ex-switch"><input type="checkbox" role="switch" id="rainbow"><span></span></span></label>
+            </div>
+          </div>
+
+          <div class="scol">
+            <h2>Motion</h2>
+            <div class="card">
+              <label class="line"><span>Animation speed <output id="anim-out">1x</output></span></label>
+              <input type="range" class="ex-slider" id="anim" min="0.5" max="2" step="0.25" value="1" aria-label="Animation speed">
+              <div class="divider"></div>
+              <label class="line"><span>Moving cover shape<small>Morph album artwork gently while playing</small></span><span class="ex-switch"><input type="checkbox" role="switch" id="morph" checked><span></span></span></label>
+              <label class="line"><span>Reduce motion<small>Turn off springs, waves, and morph effects</small></span><span class="ex-switch"><input type="checkbox" role="switch" id="calm"><span></span></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stab-panel" id="tab-youtube" role="tabpanel" hidden>
+        <div class="sgrid">
+          <div class="scol">
+            <h2>yt-dlp</h2>
+            <div class="card">
+              <div class="line">
+                <span>Engine<small id="yt-bin-path">Checking…</small></span>
+                <span class="yt-pill" id="yt-bin-badge">…</span>
+              </div>
+              <div class="divider"></div>
+              <div class="ex-row">
+                <button type="button" class="ex-btn ex-tonal" id="yt-install-bin"><i class="ex-icon" aria-hidden="true">download</i>Download</button>
+                <button type="button" class="ex-btn ex-outlined" id="yt-pick-bin"><i class="ex-icon" aria-hidden="true">folder_open</i>Locate</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="scol">
+            <h2>Offline saves</h2>
+            <div class="card">
+              <div class="line"><span>Save folder<small id="yt-music-dir">Music</small></span></div>
+              <div class="divider"></div>
+              <div class="line"><span>Supported<small>Songs, URLs, and playlist URLs</small></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="scrim"></div>
+<aside id="eq-panel" aria-label="Equaliser" inert>
+  <div class="eq-head">
+    <div class="eq-head-title">
+      <h1>Equaliser</h1>
+      <span class="eq-badge" id="eq-badge">ON</span>
+    </div>
+    <div class="eq-head-actions">
+      <label class="ex-switch" title="Toggle equaliser"><input type="checkbox" role="switch" id="eq-on" checked><span></span></label>
+      <button type="button" class="ex-btn ex-tonal ex-iconbtn" id="close-eq" aria-label="Close equaliser"><i class="ex-icon" aria-hidden="true">close</i></button>
+    </div>
+  </div>
+
+  <div class="eq-body">
+    <div class="card eq-map-card">
+      <div class="eq-map-top">
+        <div class="eq-map-readout">
+          <span class="eq-readout-label">Active band</span>
+          <b id="eq-readout">Select a band</b>
+        </div>
+        <div class="ex-row">
+          <button type="button" class="ex-btn ex-tonal ex-xs" id="eq-toggle-sliders" aria-pressed="false" aria-expanded="false">Fine sliders</button>
+          <button type="button" class="ex-btn ex-text ex-xs" id="eq-reset"><i class="ex-icon" aria-hidden="true">restart_alt</i>Reset</button>
+        </div>
+      </div>
+      <div class="eq-map-wrap" id="eq-map-wrap">
+        <canvas id="eq-canvas" aria-label="Interactive visual equaliser map"></canvas>
+      </div>
+    </div>
+
+    <div class="card eq-presets-card">
+      <h3>Profiles</h3>
+      <div class="ex-row" id="presets"></div>
+    </div>
+
+    <div class="card eq-sliders-card" id="eq-sliders-card" hidden>
+      <h3>10-band fine tune</h3>
+      <div id="bands"></div>
+    </div>
+
+    <div class="card eq-pre-card">
+      <label class="line"><span>Preamp gain</span><output class="pre-pill" id="pre-out">0 dB</output></label>
+      <input type="range" class="ex-slider" id="preamp" min="-12" max="12" step="1" value="0" aria-label="Preamp">
+    </div>
+  </div>
+</aside>
+
+<div id="ctx-menu" role="menu" aria-hidden="true"></div>
+
+<script src="expressive.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
