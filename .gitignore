@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+*.tmp
+library.json
+yt-cookies.txt
+covers/
+bin/
+.DS_Store
+Thumbs.db
