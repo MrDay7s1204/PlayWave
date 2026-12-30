@@ -39,6 +39,20 @@ Local data is stored inside `%APPDATA%\PlayWave`.
 
 ---
 
+## Install
+
+### Linux (one command)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/MrDay7s1204/PlayWave/main/install.sh | bash
+```
+
+Installs the latest `.deb` (on Debian/Ubuntu) or `.AppImage` with desktop menu integration automatically. Uses PlayWave's built-in Material 3 Expressive colour palette (no Linux desktop colour override).
+
+### Windows
+
+Download the latest standalone `PlayWave.exe` or portable `.zip` from the [Releases](https://github.com/MrDay7s1204/PlayWave/releases) page.
+
 ## Build from Source
 
 Requires Rust (`stable-x86_64-pc-windows-msvc`) and Windows WebView2:
