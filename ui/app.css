@@ -5,8 +5,18 @@ h1,h2,h3,p{margin:0}
 h1{font-size:28px;font-weight:900;font-stretch:125%;color:var(--ex-primary)}
 h2{font-size:16px;font-weight:800;font-stretch:115%;color:var(--ex-primary);padding-left:4px;letter-spacing:.01em}
 h3{font-size:13px;font-weight:700;color:var(--ex-muted)}
-.titlebar{height:44px;display:flex;align-items:center;gap:8px;padding:0 150px 0 16px;-webkit-app-region:drag}
+.titlebar{height:44px;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;-webkit-app-region:drag}
 .titlebar button{-webkit-app-region:no-drag}
+.win-btns{display:flex;align-items:center;gap:2px;margin-left:6px}
+.win-btn{
+  width:34px;height:30px;padding:0;border:0;border-radius:10px;
+  display:grid;place-items:center;background:transparent;color:var(--ex-text);
+  cursor:pointer;transition:background-color .18s ease,color .18s ease,scale .25s var(--ex-spring);
+}
+.win-btn:hover{background:var(--ex-surface-high)}
+.win-btn:active{scale:.9}
+.win-btn .ex-icon{font-size:17px}
+.win-btn.win-close:hover{background:#e5484d;color:#fff}
 .top-pill{
   height:30px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:700;gap:5px;
   background:var(--ex-surface-high);color:var(--ex-text);
