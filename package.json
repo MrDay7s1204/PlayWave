@@ -1,14 +1,14 @@
 {
   "name": "playwave",
   "version": "2.0.1-beta",
-  "description": "PlayWave 2.0.1 Beta music player",
+  "description": "Lightweight web-based music player wrapped for Windows with Material 3 Expressive UI, visual equaliser, and YouTube via yt-dlp.",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis --x64"
   },
-  "keywords": ["music-player", "electron", "material-you", "yt-dlp", "equalizer"],
-  "author": "Vlad (https://github.com/MrDay7s1204)",
+  "keywords": ["music-player", "electron", "webapp", "material-you", "yt-dlp", "equalizer"],
+  "author": "MrDay7s1204 (https://github.com/MrDay7s1204)",
   "license": "MIT",
   "devDependencies": {
     "@fontsource-variable/roboto-flex": "^6.0.1",
@@ -21,9 +21,9 @@
   },
   "productName": "PlayWave",
   "build": {
-    "appId": "com.vlad.playwave",
+    "appId": "com.mrday7s1204.playwave",
     "productName": "PlayWave",
-    "copyright": "Made By Vlad",
+    "copyright": "MrDay7s1204",
     "files": [
       "main.js",
       "preload.js",
