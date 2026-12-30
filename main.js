@@ -691,7 +691,7 @@ else {
     hideMiniAndRestore();
   });
   app.whenReady().then(() => {
-    app.setAppUserModelId('com.vlad.playwave');
+    app.setAppUserModelId('com.mrday7s1204.playwave');
     stateFile = path.join(app.getPath('userData'), 'library.json');
     coverDir = path.join(app.getPath('userData'), 'covers');
     binDir = path.join(app.getPath('userData'), 'bin');
