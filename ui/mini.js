@@ -20,7 +20,7 @@
     if (!s.mono && s.hue) root.style.setProperty('--ex-h', s.hue);
 
     const title = s.title || 'Nothing playing';
-    const artist = s.artist || 'PlayWave 2.0.1 Beta';
+    const artist = s.artist || 'PlayWave 2.0.4';
     if (title !== lastTitle) {
       lastTitle = title;
       const tEl = $('m-title'), aEl = $('m-artist');
