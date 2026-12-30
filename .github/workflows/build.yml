@@ -1,4 +1,4 @@
-name: Build Windows Release
+name: Build PlayWave (Rust / Tauri)
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
       tag:
         description: 'Release tag to upload assets to'
         required: true
-        default: 'v2.0.1-beta'
+        default: 'v2.0.4'
 
 permissions:
   contents: write
@@ -18,26 +18,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Build NSIS installer
+      - name: Build PlayWave (Tauri NSIS Setup)
         shell: pwsh
         run: |
-          if (Test-Path "build/installer.nsi") { Remove-Item "build/installer.nsi" -Force }
-          npx electron-builder --win nsis --x64 --publish never
+          cargo install tauri-cli --version "^2" --locked
+          cargo tauri build --bundles nsis
 
-      - name: Create portable ZIP
+      - name: Prepare release assets
         shell: pwsh
         run: |
-          if (Test-Path "dist/win-unpacked") {
-            Compress-Archive -Path "dist/win-unpacked/*" -DestinationPath "dist/PlayWave-2.0.1-Beta-Windows-Universal.zip" -Force
-          }
+          New-Item -ItemType Directory -Path release -Force | Out-Null
+          Copy-Item "src-tauri/target/release/playwave.exe" "release/PlayWave.exe" -Force
+          Compress-Archive -Path "release/PlayWave.exe" -DestinationPath "release/PlayWave-2.0.4-Windows.zip" -Force
+          $nsis = Get-ChildItem "src-tauri/target/release/bundle/nsis/*.exe" | Select-Object -First 1
+          if ($nsis) { Copy-Item $nsis.FullName "release/PlayWave-2.0.4-Setup.exe" -Force }
 
       - name: Upload to Release
         env:
@@ -45,7 +42,4 @@ jobs:
         shell: pwsh
         run: |
           $tag = "${{ github.event.inputs.tag }}"
-          gh release upload $tag "dist/PlayWave-Setup.exe" --clobber
-          if (Test-Path "dist/PlayWave-2.0.1-Beta-Windows-Universal.zip") {
-            gh release upload $tag "dist/PlayWave-2.0.1-Beta-Windows-Universal.zip" --clobber
-          }
+          gh release upload $tag release/* --clobber
