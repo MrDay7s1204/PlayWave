@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; img-src 'self' http://127.0.0.1:* blob: data: https:; connect-src 'self' ipc: http://ipc.localhost">
 <title>PlayWave Mini</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="expressive.css">
@@ -94,7 +94,7 @@
     <div class="art" id="m-art" title="PlayWave"><i class="ex-icon" aria-hidden="true">music_note</i></div>
     <div class="meta" id="m-open" title="Drag to move">
       <b id="m-title">Nothing playing</b>
-      <span id="m-artist">PlayWave 2.0.1 Beta</span>
+      <span id="m-artist">PlayWave 2.0.4</span>
     </div>
     <div class="btns">
       <button type="button" class="ex-btn ex-tonal" id="m-prev" aria-label="Previous" title="Previous"><i class="ex-icon" aria-hidden="true">skip_previous</i></button>
@@ -104,6 +104,7 @@
       <button type="button" class="ex-btn ghost-btn" id="m-quit" aria-label="Quit app" title="Quit PlayWave"><i class="ex-icon" aria-hidden="true">close</i></button>
     </div>
   </div>
+<script src="bridge.js"></script>
 <script src="expressive.js"></script>
 <script src="mini.js"></script>
 </body>
