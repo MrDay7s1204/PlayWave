@@ -30,7 +30,7 @@ jobs:
         shell: pwsh
         run: |
           if (Test-Path "build/installer.nsi") { Remove-Item "build/installer.nsi" -Force }
-          npx electron-builder --win nsis --x64
+          npx electron-builder --win nsis --x64 --publish never
 
       - name: Create portable ZIP
         shell: pwsh
