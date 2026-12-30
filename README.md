@@ -15,7 +15,7 @@ PlayWave keeps its footprint simple and transparent:
 
 ## Key Features
 
-- **Material 3 Expressive Design**: Dynamic Windows accent colours, light/dark/system themes, custom hue slider, and a smooth, low-CPU **Rainbow mode**.
+- **Material 3 Expressive Design**: Matches your Windows theme and accent colour, with custom hue and smooth Rainbow Mode.
 - **Visual 10-Band Equaliser**: Interactive dot-matrix frequency map in a dedicated sidepanel with draggable points, presets, preamp gain, and optional fine sliders.
 - **Full-Window Settings**: Clean tabbed interface (`General`, `Appearance`, `YouTube`) with smooth transitions.
 - **Floating Mini Player**: Closing the main window keeps audio playing and opens a draggable Material 3 pill in the top-right corner with live cover art, progress bar, playback controls, restore button, and quit button.
@@ -28,7 +28,7 @@ PlayWave keeps its footprint simple and transparent:
 
 ## Permissions & Privacy
 
-PlayWave requests only the permissions required for its features. It includes **no telemetry, no analytics, and no built-in accounts or credentials**.
+PlayWave only asks for what it needs to play and manage your music. It collects **no telemetry or analytics**.
 
 | Permission / Access | Purpose |
 | :--- | :--- |
