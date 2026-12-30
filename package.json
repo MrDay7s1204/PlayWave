@@ -1,0 +1,54 @@
+{
+  "name": "playwave",
+  "version": "2.0.1-beta",
+  "description": "PlayWave 2.0.1 Beta music player",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "keywords": ["music-player", "electron", "material-you", "yt-dlp", "equalizer"],
+  "author": "Vlad (https://github.com/MrDay7s1204)",
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource-variable/roboto-flex": "^6.0.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "material-symbols": "^0.51.0"
+  },
+  "dependencies": {
+    "music-metadata": "^13.11.0"
+  },
+  "productName": "PlayWave",
+  "build": {
+    "appId": "com.vlad.playwave",
+    "productName": "PlayWave",
+    "copyright": "Made By Vlad",
+    "files": [
+      "main.js",
+      "preload.js",
+      "ui/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "electronLanguages": [
+      "en-US",
+      "en-GB",
+      "uk"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "PlayWave",
+      "runAfterFinish": true,
+      "artifactName": "PlayWave-Setup.exe"
+    }
+  }
+}
