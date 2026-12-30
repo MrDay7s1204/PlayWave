@@ -13,7 +13,7 @@ VIProductVersion "2.0.1.0"
 VIAddVersionKey "ProductName" "PlayWave"
 VIAddVersionKey "FileDescription" "PlayWave 2.0.1 Beta Setup"
 VIAddVersionKey "FileVersion" "2.0.1 Beta"
-VIAddVersionKey "LegalCopyright" "Made By Vlad"
+VIAddVersionKey "LegalCopyright" "MrDay7s1204"
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
@@ -29,7 +29,7 @@ Section
   CreateShortcut "$SMPROGRAMS\PlayWave.lnk" "$INSTDIR\PlayWave.exe"
   WriteRegStr HKCU "${UNKEY}" "DisplayName" "PlayWave"
   WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "2.0.1 Beta"
-  WriteRegStr HKCU "${UNKEY}" "Publisher" "Vlad"
+  WriteRegStr HKCU "${UNKEY}" "Publisher" "MrDay7s1204"
   WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\PlayWave.exe"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall PlayWave.exe"'
   WriteRegDWORD HKCU "${UNKEY}" "NoModify" 1
@@ -46,7 +46,7 @@ Section "Uninstall"
   Sleep 800
   Delete "$DESKTOP\PlayWave.lnk"
   Delete "$SMPROGRAMS\PlayWave.lnk"
-  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "com.vlad.playwave"
+  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "com.mrday7s1204.playwave"
   DeleteRegKey HKCU "${UNKEY}"
   RMDir /r "$INSTDIR"
 SectionEnd
