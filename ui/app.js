@@ -1095,7 +1095,7 @@ function frame(now) {
   const rate = load('rate', '1'); choose('rate', rate); audio.defaultPlaybackRate = audio.playbackRate = +rate;
   const theme = load('theme', 'system'); choose('theme', theme); await api.call('theme', theme);
   const sys = await api.call('system');
-  accentHex = sys.accent; if (!accentHex) $('win-accent').hidden = true;
+  accentHex = sys.accent; if (!accentHex) { $('win-accent').hidden = true; useAccent = false; }
   $('startup').checked = sys.startup; $('minimised').checked = sys.startMinimised;
   $('float-on-close').checked = sys.floatOnClose !== false;
   $('rainbow').checked = rainbow;
