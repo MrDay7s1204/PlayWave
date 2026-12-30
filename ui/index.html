@@ -2,18 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' https:">
-<title>PlayWave 2.0.1 Beta</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; img-src 'self' http://127.0.0.1:* blob: data: https:; media-src 'self' http://127.0.0.1:* https:; connect-src 'self' http://127.0.0.1:* ipc: http://ipc.localhost">
+<title>PlayWave 2.0.4</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="expressive.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body class="ex-app">
 <header class="titlebar">
-  <img src="icon.png" alt="" width="20" height="20"><b>PlayWave</b><span class="ver-pill">2.0.1 Beta</span><span class="grow"></span>
+  <img src="icon.png" alt="" width="20" height="20"><b>PlayWave</b><span class="ver-pill">2.0.4</span><span class="grow"></span>
   <button type="button" class="ex-btn ex-tonal ex-xs top-pill" id="show-lib" hidden><i class="ex-icon" aria-hidden="true">library_music</i>Library</button>
   <button type="button" class="ex-btn ex-tonal ex-xs top-pill" id="pop-mini" title="Floating mini player"><i class="ex-icon" aria-hidden="true">picture_in_picture_alt</i>Mini</button>
   <button type="button" class="ex-btn ex-tonal ex-xs top-pill" id="open-settings"><i class="ex-icon" aria-hidden="true">settings</i>Settings</button>
+  <div class="win-btns">
+    <button type="button" class="win-btn" id="win-min" aria-label="Minimise"><i class="ex-icon" aria-hidden="true">remove</i></button>
+    <button type="button" class="win-btn" id="win-max" aria-label="Maximise"><i class="ex-icon" aria-hidden="true">crop_square</i></button>
+    <button type="button" class="win-btn win-close" id="win-close" aria-label="Close"><i class="ex-icon" aria-hidden="true">close</i></button>
+  </div>
 </header>
 
 <main>
@@ -154,7 +159,7 @@
               <div class="about-top">
                 <img src="icon.png" alt="" width="56" height="56">
                 <div class="about-meta">
-                  <div class="about-title"><b>PlayWave</b><span class="ver-badge">2.0.1 Beta</span></div>
+                  <div class="about-title"><b>PlayWave</b><span class="ver-badge">2.0.4</span></div>
                   <span>Made by MrDay7s1204</span>
                 </div>
               </div>
@@ -289,6 +294,7 @@
 
 <div id="ctx-menu" role="menu" aria-hidden="true"></div>
 
+<script src="bridge.js"></script>
 <script src="expressive.js"></script>
 <script src="app.js"></script>
 </body>
